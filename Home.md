@@ -1,2 +1,1 @@
-Welcome to the bpyhullgen wiki!
-
+bpyhullgen is a Blender based Parametric Hull Generator.
