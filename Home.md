@@ -9,7 +9,9 @@ One of the design goals of the project is to generate hulls with curves and surf
 
 [2020 1:10 scale model](2020_Tenth.md)
 
-[Laser wood model](ScaleModel.md)
+[2020 Laser wood model](ScaleModel.md)
+
+[2020 3D printed models](2020_3D_printed.md)
 
 ## Examples
 
