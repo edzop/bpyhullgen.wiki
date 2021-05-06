@@ -1,8 +1,8 @@
 # SilverBullet bpyhullgen generated aluminum waterjet cut welded 4.8m boat
 
-This boat is hull number 3 - the previous two hulls were 1:10 scale models laser cut TIG welded aluminum. 
+This boat is hull number 3 - the previous two hulls were 1:10 scale models laser cut TIG welded aluminum - [[2020 1:10 scale model|2020_Tenth]] 
 
-[[2020 1:10 scale model|2020_Tenth]] smaller scale models. The first two were built in a highrise building on the 17th floor and I was limited by space and what size I could fit into the elevator. 
+The first two were built in a highrise building on the 17th floor and I was limited by space and what size I could fit into the elevator. 
 
 The basic hull specs are:
 
