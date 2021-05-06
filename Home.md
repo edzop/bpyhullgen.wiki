@@ -8,6 +8,8 @@ One of the design goals of the project is to generate hulls with curves and surf
 
 ## Boats built
 
+[[2021 4.8m silver bullet]
+
 [[2020 1:10 scale model|2020_Tenth]]
 
 [[2020 Laser wood model|ScaleModel]]
