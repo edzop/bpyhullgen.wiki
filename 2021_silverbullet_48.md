@@ -9,7 +9,11 @@ Documentation in  progress...
 ## XML exporter
 
 ## Design files
-[[V4.blend]|V4.blend]
-[[V4_2020_03_30.dxf]|DXF file]
+
+[Blend file](images/2021_silver_bullet_48/V4.blend)
+
+[DXF file](images/2021_silver_bullet_48/V4_2021_03_30.dxf)
+
+
 
 ![](images/2021_silver_bullet_48/2021_04_18_113451_036.jpg)
