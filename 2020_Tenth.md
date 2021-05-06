@@ -1,6 +1,6 @@
 # bpyhullgen aluminum laser cut TIG welded 1:10 scale
 
-The full scale versions of these boats are about 37 feet long.  This is just a 1:10 scale model to validate the parametric hull generator and learn to weld aluminum... 
+The full scale version of this boat is about 37 feet long.  This is just a 1:10 scale model to validate the parametric hull generator and learn to weld aluminum... 
 
 There are two different designs and the pictures flip back and forth between the two designs which were being developed in parallel. 
 

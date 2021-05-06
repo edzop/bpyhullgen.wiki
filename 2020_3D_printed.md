@@ -1,6 +1,6 @@
 # bpyhullgen 3D printed scale model (2020)
 
-The full scale versions of these boats are about 37 feet long.  
+The full scale version of this boat is about 37 feet long.  
 
 I wanted to validate the models and generate something in the real world so below are some pictures of various scale 3D models that were generated from bpyhullgen in 2020. 
 
