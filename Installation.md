@@ -11,7 +11,19 @@ bpyhullgen has been tested on Linux. I have not tried it on other platforms yet.
 
 
 ## Installation
-I currently have the bpyhullgen folder linked to my installation blender/2.8x/scripts/addons/ folder.
+To install I copy the code to my blender config directory:
+
+`~/.config/blender/2.92/scripts/addons/`
+
+The following commands should work to download and install on linux:
+
+    cd ~/.config/blender/2.92/scripts/addons/
+    git clone git@github.com:edzop/bpyhullgen.git
+    cd bpyhullgen
+    git submodule update --init
+
+Because the project uses git submodules - the additional submodule update command is needed to pull the submodule files. 
+
 
 Once it's copied to this folder you need to goto blender menu Edit -> Preferences -> Addons and enable the addon. 
 
