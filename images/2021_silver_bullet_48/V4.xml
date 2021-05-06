@@ -1,0 +1,76 @@
+<?xml version="1.0" ?>
+<hull>
+	<size height="3.600" length="4.800" width="1.300"/>
+	<materials slicer_overcut_ratio="1.100" slot_gap="0.000" structural_thickness="0.005"/>
+	<generate bulkheads="1" hide_hull="0" keels="1" longitudinals="1"/>
+	<bulkheads>
+		<bulkhead floor_height="-0.400" station="0.000" thickness="0.005" watertight="0"/>
+		<bulkhead floor_height="-0.200" station="-1.800" thickness="0.005" watertight="0"/>
+		<bulkhead floor_height="-0.400" station="1.800" thickness="0.005" watertight="0"/>
+		<bulkhead floor_height="-0.400" station="1.000" thickness="0.005" watertight="0"/>
+		<bulkhead floor_height="-0.400" station="-1.000" thickness="0.005" watertight="0"/>
+	</bulkheads>
+	<keels>
+		<keel lateral_offset="0.000" station_end="1.200" station_start="-1.200" top_height="-0.400"/>
+		<keel lateral_offset="0.000" station_end="-1.200" station_start="-1.700" top_height="-0.300"/>
+		<keel lateral_offset="0.000" station_end="-1.700" station_start="-2.400" top_height="-0.200"/>
+		<keel lateral_offset="0.000" station_end="1.600" station_start="1.200" top_height="-0.300"/>
+		<keel lateral_offset="0.000" station_end="2.400" station_start="1.600" top_height="-0.200"/>
+		<keel lateral_offset="0.300" station_end="1.050" station_start="-1.050" top_height="-0.400"/>
+		<keel lateral_offset="-0.300" station_end="1.050" station_start="-1.050" top_height="-0.400"/>
+		<keel lateral_offset="0.200" station_end="1.600" station_start="1.200" top_height="-0.300"/>
+		<keel lateral_offset="0.200" station_end="1.850" station_start="1.600" top_height="-0.200"/>
+		<keel lateral_offset="0.200" station_end="1.200" station_start="0.950" top_height="-0.400"/>
+		<keel lateral_offset="-0.200" station_end="1.600" station_start="1.200" top_height="-0.300"/>
+		<keel lateral_offset="-0.200" station_end="1.850" station_start="1.600" top_height="-0.200"/>
+		<keel lateral_offset="-0.200" station_end="1.200" station_start="0.950" top_height="-0.400"/>
+		<keel lateral_offset="-0.200" station_end="-0.950" station_start="-1.200" top_height="-0.400"/>
+		<keel lateral_offset="-0.200" station_end="-1.200" station_start="-1.700" top_height="-0.300"/>
+		<keel lateral_offset="-0.200" station_end="-1.700" station_start="-1.850" top_height="-0.200"/>
+		<keel lateral_offset="0.200" station_end="-0.950" station_start="-1.200" top_height="-0.400"/>
+		<keel lateral_offset="0.200" station_end="-1.200" station_start="-1.700" top_height="-0.300"/>
+		<keel lateral_offset="0.200" station_end="-1.700" station_start="-1.850" top_height="-0.200"/>
+	</keels>
+	<modshapes>
+		<modshape mod_mode="intersect" mod_shape="trapezoid" mod_type="cube" name="modshape" symmetrical="1">
+			<location x="2.300" y="0.000" z="0.000"/>
+			<rotation x="0.000" y="0.000" z="0.000"/>
+			<size x="0.400" y="-0.800" z="0.005"/>
+			<deform p1="0.000" p2="0.000" p3="0.000"/>
+		</modshape>
+	</modshapes>
+	<chines>
+		<chine name="side" symmetrical="1">
+			<curve extrude_width="10.800" height="3.600" length="5.200" width="0.650"/>
+			<offset x="0.000" y="0.000" z="0.000"/>
+			<rotation x="0.000" y="0.000" z="0.000"/>
+			<asymmetry a0="0.400" a1="0.000"/>
+			<longitudinals>
+				<longitudinal width="-0.150" x_max="2.200" x_min="-2.400" z_offset="-0.100"/>
+			</longitudinals>
+		</chine>
+		<chine name="bottom" symmetrical="1">
+			<curve extrude_width="10.800" height="3.600" length="5.200" width="0.600"/>
+			<offset x="0.000" y="0.000" z="0.000"/>
+			<rotation x="80.000" y="0.000" z="0.000"/>
+			<asymmetry a0="0.400" a1="0.200"/>
+			<longitudinals/>
+		</chine>
+		<chine name="top" symmetrical="0">
+			<curve extrude_width="10.800" height="3.600" length="5.400" width="0.650"/>
+			<offset x="0.000" y="0.000" z="0.000"/>
+			<rotation x="-90.000" y="0.000" z="0.000"/>
+			<asymmetry a0="0.400" a1="0.100"/>
+			<longitudinals/>
+		</chine>
+		<chine name="upper_side" symmetrical="1">
+			<curve extrude_width="10.800" height="3.600" length="5.400" width="0.650"/>
+			<offset x="0.000" y="0.000" z="0.000"/>
+			<rotation x="-37.000" y="0.000" z="0.000"/>
+			<asymmetry a0="0.400" a1="0.000"/>
+			<longitudinals>
+				<longitudinal width="-0.100" x_max="2.200" x_min="-2.400" z_offset="0.070"/>
+			</longitudinals>
+		</chine>
+	</chines>
+</hull>
