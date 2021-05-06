@@ -1,7 +1,7 @@
 #bpyhullgen Installation
 
 ## Requirements
-- bpyhullgen uses [Blender](https://www.blender.org/) (version 2.8 or later) to generate the mesh geometry.
+- bpyhullgen uses [Blender](https://www.blender.org/) (version 2.92 or later) to generate the mesh geometry.
 
 Under the hood bpyhullgen uses [Blender Python API](https://docs.blender.org/api/current/index.html) 
 
@@ -22,9 +22,13 @@ The following commands should work to download and install on linux:
     cd bpyhullgen
     git submodule update --init
 
-Because the project uses git submodules - the additional submodule update command is needed to pull the submodule files. 
+Because the project uses git submodules - the additional submodule update command (listed above) is needed to pull the submodule files. 
 
 
-Once it's copied to this folder you need to goto blender menu Edit -> Preferences -> Addons and enable the addon. 
+Once it's installed to the `addons/bpyhullgen` folder you need to goto blender menu Edit -> Preferences -> Addons and enable the addon. 
 
-It's possible to package it up into a .zip file for auto installation but I haven't researched how to do this. 
+
+## Auto installation package
+It's possible to package it up into a .zip file for auto installation but I haven't researched how to do this yet.
+
+
