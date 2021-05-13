@@ -187,6 +187,32 @@ View from inside showing side and upper side plates tack welded. I got a little 
 * All different spool gun angles
 * Different flow rates
 
+![](images/2021_silver_bullet_48/2021_04_09_052344_0482.jpg)
+Clamp holding aft side plates to frame prior to tack welding. Bricks were nice and stable to prevent the clamp from sliding off the back.
+
+![](images/2021_silver_bullet_48/2021_04_09_062607_0490.jpg)
+Top plate tack welded on. 
+
+![](images/2021_silver_bullet_48/2021_04_10_075340_0521.jpg)
+Hull turned upside down for welding inside. I welded inside seams before closing it up for ventilation. 
+![](images/2021_silver_bullet_48/2021_04_10_114750_0630.jpg)
+I'm welding a Miller LPR-100 respirator underneath the welding helmet. 
+![](images/2021_silver_bullet_48/2021_04_10_114826_0642.jpg)
+Doing full welds on the keel to bulkhead seams. 
+![](images/2021_silver_bullet_48/2021_04_10_115004_0671.jpg)
+Trying to do as much welding as possible on the interior seams before closing it and regular ventilation is still available. 
+
+![](images/2021_silver_bullet_48/2021_04_13_091844_030.jpg)
+For the nose I tried something different - angles clamped to the side plates to give the long red clamp something to grab onto. It worked quite well... Some of the stuff on the ends I did with a tig torch. 
+![](images/2021_silver_bullet_48/2021_04_13_103349_031.jpg)
+View of nose tack welded together with big clamp removed. 
+![](images/2021_silver_bullet_48/2021_04_14_113049_257.jpg)
+View of interior welds. I could have done a better job on the corners. I know from some boat building books people sometimes cut out the corners of the bulkheads so you can do continuous welds on the interior chine seams. I was worried because of the small size of the boat and the size of the bulkheads there wasn't enough material to cut away to give me full access to the inside seams. It is what it is... any suggestions welcome. 
+
+![](images/2021_silver_bullet_48/2021_04_15_073949_319.jpg)
+Nose welded up a bit more and hook plates installed... These plates could be thicker but I used the same sheet of material as the rest of the build... I can always reenforce them later. I guess you could argue that if the force exceeds these eyehooks it will bend the eyehook plates rather than bend the hull. For vertical loads it's plenty. For side loading it is a weak point. They worked great for holding onto with your hands and we could roll the boat over easily with two people - one person on each end of the boat. 
+
+
 ## Safety
 The majority of the structural members are placed low to provide a low center of gravity. Previous two hull designs were very similar and demonstrated good static and dynamic stability in real world tests. 
 
