@@ -223,7 +223,7 @@ Nose welded up a bit more and hook plates installed... These plates could be thi
 I rolled the hull around to make inside welding easier... down or side is easier than upside down. 
 
 ![](images/2021_silver_bullet_48/2021_04_17_052333_365.jpg)
-Looking at the bottom oe hull... There are some longitudinal supports missing, I left them out so it's easier to get in and out for welding. They were added later. 
+Looking at the bottom of the hull... There are some longitudinal supports missing, I left them out so it's easier to get in and out for welding. They were added later. You can see all the extra weight on the bottom compared to top. 
 
 ![](images/2021_silver_bullet_48/2021_04_18_113451_036.jpg)
 View of chine edge fitup. Not perfect but worked well and welded nicely. 
