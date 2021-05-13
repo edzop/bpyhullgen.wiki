@@ -219,6 +219,23 @@ View of interior welds. I could have done a better job on the corners. I know fr
 ![](images/2021_silver_bullet_48/2021_04_15_073949_319.jpg)
 Nose welded up a bit more and hook plates installed... These plates could be thicker but I used the same sheet of material as the rest of the build... I can always reenforce them later. I guess you could argue that if the force exceeds these eyehooks it will bend the eyehook plates rather than bend the hull. For vertical loads it's plenty. For side loading it is a weak point. They worked great for holding onto with your hands and we could roll the boat over easily with two people - one person on each end of the boat. 
 
+![](images/2021_silver_bullet_48/2021_04_16_123547_363.jpg)
+I rolled the hull around to make inside welding easier... down or side is easier than upside down. 
+
+![](images/2021_silver_bullet_48/2021_04_17_052333_365.jpg)
+Looking at the bottom oe hull... There are some longitudinal supports missing, I left them out so it's easier to get in and out for welding. They were added later. 
+
+![](images/2021_silver_bullet_48/2021_04_18_113451_036.jpg)
+View of chine edge fitup. Not perfect but worked well and welded nicely. 
+
+![](images/2021_silver_bullet_48/2021_04_18_113506_039.jpg)
+Fitting up bottom plates - getting ready to weld bottom. 
+
+![](images/2021_silver_bullet_48/2021_04_20_021237_055.jpg)
+I used a battery powered circular saw for back chipping so seams would get continuous good penetration and be watertight. Sometimes I would have a bead at the start end of my weld line (cold start). The welder I have doesn't have hot start feature or I've heard of some other features to prevent this. I always got a bump at the beginning of weld lines and I don't have a variable feed control on the spool gun. You set it on the machine and what you set is what you get. 
+
+
+
 
 ## Safety
 The majority of the structural members are placed low to provide a low center of gravity. Previous two hull designs were very similar and demonstrated good static and dynamic stability in real world tests. 
