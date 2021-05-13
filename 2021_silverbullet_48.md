@@ -191,21 +191,28 @@ View from inside showing side and upper side plates tack welded. I got a little 
 Clamp holding aft side plates to frame prior to tack welding. Bricks were nice and stable to prevent the clamp from sliding off the back.
 
 ![](images/2021_silver_bullet_48/2021_04_09_062607_0490.jpg)
-Top plate tack welded on. 
+Top plate tack welded on. If you look very carefully at the top chine on the side plate the edge is not 100% perfect. This is because I exported the DXF file as a series of line segments. Is it perfect? No. Does it work? Yes. For a long curve this big you can tell if you look closely and know what to look for but it fit up really nicely and welded great. After welding you can't tell. 
+
+Some of the side plating we were a bit hurried with the alignment - the top plate is slightly too far aft. There is a function on the CNC waterjet machine and also most CNC laser machines to do a low power etching pass to add some alignment marks. I don't have alignment marking capability added to bpyhullgen yet but this highlights the importance of that feature. I'm working on adding this feature. On my next build I'll spend more time and care on alignment. It's not perfect but it welded up nicely and I'm quite confident it will be watertight. 
 
 ![](images/2021_silver_bullet_48/2021_04_10_075340_0521.jpg)
-Hull turned upside down for welding inside. I welded inside seams before closing it up for ventilation. 
+Hull turned upside down for welding inside. I welded inside seams before closing it up while good ventilation was available. 
+
 ![](images/2021_silver_bullet_48/2021_04_10_114750_0630.jpg)
-I'm welding a Miller LPR-100 respirator underneath the welding helmet. 
+I'm wearing a Miller LPR-100 respirator underneath the welding helmet. It worked quite good but I could smell a bit of argon. 
+
 ![](images/2021_silver_bullet_48/2021_04_10_114826_0642.jpg)
 Doing full welds on the keel to bulkhead seams. 
+
 ![](images/2021_silver_bullet_48/2021_04_10_115004_0671.jpg)
-Trying to do as much welding as possible on the interior seams before closing it and regular ventilation is still available. 
+Trying to do as much welding as possible on the interior seams before closing it up. In this view you can see the curve on the side... You can't really tell it's a series of line segments. 
 
 ![](images/2021_silver_bullet_48/2021_04_13_091844_030.jpg)
 For the nose I tried something different - angles clamped to the side plates to give the long red clamp something to grab onto. It worked quite well... Some of the stuff on the ends I did with a tig torch. 
+
 ![](images/2021_silver_bullet_48/2021_04_13_103349_031.jpg)
-View of nose tack welded together with big clamp removed. 
+View of nose tack welded together with big clamp removed. You can see some stitch welding on the side chines...
+
 ![](images/2021_silver_bullet_48/2021_04_14_113049_257.jpg)
 View of interior welds. I could have done a better job on the corners. I know from some boat building books people sometimes cut out the corners of the bulkheads so you can do continuous welds on the interior chine seams. I was worried because of the small size of the boat and the size of the bulkheads there wasn't enough material to cut away to give me full access to the inside seams. It is what it is... any suggestions welcome. 
 
