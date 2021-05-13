@@ -166,6 +166,27 @@ Bulkhead clamped to table for welding. I wasn't sure how much heat I could put i
 ![](images/2021_silver_bullet_48/2021_04_07_121047_0245.jpg)
 The previous two hulls I built out of aluminum were TIG welded. This is my first time using MIG process with spool gun. I used ESAB Rebel EMP 215ic with Tweco 160 Amp Spool Gun. 0.35" 4043 filler wire. 100% argon, 30cfh. 
 
+![](images/2021_silver_bullet_48/2021_04_07_123043_0339.jpg)
+Bulkheads welded together. 
+
+![](images/2021_silver_bullet_48/2021_04_07_125446_0351.jpg)
+The material is 3/16 inch (4.8mm) 5052 Aluminum. It was CNC waterjet cut. I know many builders prefer 508x series for boats because it's tougher but it's more expensive and supposedly a little bit harder to weld. For this size boat I think it's plenty strong.
+
+![](images/2021_silver_bullet_48/2021_04_08_015400_0353.jpg)
+So my idea was to make a self jigging frame. It all fit together perfectly and I used clamps to hold it from moving around for the welding. There is no jig or additional braces - just the frame. 
+
+![](images/2021_silver_bullet_48/2021_04_09_044605_0453.jpg)
+The order of assembly was sides first then upper sides. I used clamps to hold the sides onto the bulkheads once they were aligned prior to welding. 
+
+![](images/2021_silver_bullet_48/2021_04_09_044931_0474.jpg)
+View from inside showing side and upper side plates tack welded. I got a little bit of black soot on the beginning and end of welds. I spent almost a day and a half trying to debug this problem with test welds on scrap. Some of the things I tried to solve this problem:
+* Check for air leaks in lines (soapy water)
+* Disassemble and reassemble spool gun (two times)
+* Alternate argon gas bottle from different supplier
+* Different filler wire size
+* All different spool gun angles
+* Different flow rates
+
 ## Safety
 The majority of the structural members are placed low to provide a low center of gravity. Previous two hull designs were very similar and demonstrated good static and dynamic stability in real world tests. 
 
@@ -179,7 +200,7 @@ In this bathtub test - when I pushed it down further so water came in through th
 5cm foam installed on the top half of the interior would provide some insulation as well as safety in the event of an accidental rollover event. 
 
 ![](images/2021_silver_bullet_48/foam0001.png)
-This is what 5cm foam would look like. It's rendered on the outside so you can see the approximate location and size in relation to the hull but would be installed on the inside. The 5cm foam in these renderings has a total volume of 0.29 cubic meters - slightly more than the dry weight of the hull. In the event of a rollover it should float on the surface with the hatches facing upright so it's not a deathtrap. You might get wet but won't be trapped inside.
+This is what 5cm foam would look like. It's rendered on the outside so you can see the approximate location and size in relation to the hull but would be installed on the inside. The 5cm foam in these renderings has a total volume of 0.29 cubic meters - enough to displace water slightly more than the dry weight of the hull. In the event of a rollover it should float on the surface with the hatches facing upright so it's not a deathtrap. You might get wet but won't be trapped inside.
 ![](images/2021_silver_bullet_48/foam0002.png)
 Cutouts in the top around the approximate location of hatch areas.
 ![](images/2021_silver_bullet_48/foam0003.png)
