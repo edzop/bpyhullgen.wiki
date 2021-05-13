@@ -166,6 +166,32 @@ Bulkhead clamped to table for welding. I wasn't sure how much heat I could put i
 ![](images/2021_silver_bullet_48/2021_04_07_121047_0245.jpg)
 The previous two hulls I built out of aluminum were TIG welded. This is my first time using MIG process with spool gun. I used ESAB Rebel EMP 215ic with Tweco 160 Amp Spool Gun. 0.35" 4043 filler wire. 100% argon, 30cfh. 
 
+## Safety
+The majority of the structural members are placed low to provide a low center of gravity. Previous two hull designs were very similar and demonstrated good static and dynamic stability in real world tests. 
+
+![](images/2021_silver_bullet_48/stability_test_a.gif)
+
+No extra ballast was used in these tests - but additional ballast could lower the center of gravity even further if desired. 
+![](images/2021_silver_bullet_48/stability_test_b.gif)
+
+In this bathtub test - when I pushed it down further so water came in through the window it did sink quickly and was a bit scary how fast it went under. It hit the bottom with a clunk. This got my attention enough to have flotation foam on the list of things to do before it hits the water. 
+
+5cm foam installed on the top half of the interior would provide some insulation as well as safety in the event of an accidental rollover event. 
+
+![](images/2021_silver_bullet_48/foam0001.png)
+This is what 5cm foam would look like. It's rendered on the outside so you can see the approximate location and size in relation to the hull but would be installed on the inside. The 5cm foam in these renderings has a total volume of 0.29 cubic meters - slightly more than the dry weight of the hull. In the event of a rollover it should float on the surface with the hatches facing upright so it's not a deathtrap. You might get wet but won't be trapped inside.
+![](images/2021_silver_bullet_48/foam0002.png)
+Cutouts in the top around the approximate location of hatch areas.
+![](images/2021_silver_bullet_48/foam0003.png)
+
+A displacement simulation using bpyhullsim shows the waterline location with various loading conditions between dry empty weight and 2000kg. 2000kg is way beyond any expected operating load - I just wanted to see what it looked like and where the waterline would be at 2000kg displacement. I anticipate the payload to be less than 250kg for this build under normal operation. 
+
+![](images/2021_silver_bullet_48/displace_20210513.gif)
+
+
+
+
+
 
 ## Design files
 
