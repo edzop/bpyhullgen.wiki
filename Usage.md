@@ -96,6 +96,18 @@ Separates an object by materials and renames each separated object to a useful n
 ### ApplyAllBool
 Iterates through all objects in scene and applies boolean modifiers in the modifier stack. A unique material with color value based on the hash value for each object name is genrated and assigned to each face affected by each individual boolean modifier. Additional material slots will be created if necessary. 
 ![Bool Applied auto gen colors](images/bool_applied_unique_colors.png)
+
+### BendStress
+This feature is for analyzing the amount of bend stress on various parts of a plate. The angles between each face on selected objects (supports multiple selections) is measured and a color assigned to vertex group in relation to the bend angle between the faces. Blender internally has a "Mesh Analysis" feature that can be set to "Sharp" which will show the sharpness of edges but this only works in edit mode and only with objects that have thickness. Plates with no thickness don't seem to work. Also with the blender internal "Mesh Analysis - Sharp" you need to manualy adjust the angle to "tune" it to the object you are trying to analyse with the min and max angle parameter. The bendstress feature of bpyhullgen bakes the angle ratios into the vertex color of each object so you can render it later and view bend stress on multiple objects at once. It also automatically calculates the min and max angles for all faces in the object so you can get maximum contrast visualization without having to tweak it. If the resolution of the curve on the plate is high resolution the angle between each face may be less than 1 degree (0.3 degrees or something like that) and it takes time to tune manually. 
+
+This function would be more useful if it displayed hard value calibrated bend values such as bend amount per Centimeter or bend amount per Meter. This enhancement could easily be added to what is here here now already as a foundation. Getting the code to procedurally measure face angles and assign bend angle derived vertex colors to a renderable material was the first step. 
+
+![](images/2020_tenth/2021_01_16_133807_016.jpg)
+When building smaller aluminum scale models I had to really push hard on the ends and I ended up building a jig to hold the bends in place prior to welding. I couldn't bend it by hand, it needed to be tortured. I remember thinking to myself next time I will find a way to analyze the bend amount so I know what I'm up against and where the critical bends are. That's how this function started. 
+
+You can see in this example BendStress plate analysis the tips of the side plates are the most bend in the whole design. 
+![PreLaserClean Options](images/bend_stress_output.png)
+
 ### PreLaserClean
 When defining structural members they need to be solid objects to correctly create the cutouts in other structural members. When fabricating you need to flatten each object so it's a 2D representation. Plates are cleaned up by deleting faces that are not aligned to a specific normal. For example keel plates are cleaned by deleting all faces that are not facing to the left side. Bulkheads are cleaned by deleting all faces not facing forward.
 ![PreLaserClean Options](images/prelaserclean_options.png)
