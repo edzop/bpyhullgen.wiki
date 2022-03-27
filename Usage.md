@@ -74,13 +74,17 @@ Procedurally generates the hull and supporting structures.
 Deletes all procedurally generated hull items. 
 
 ### Add Chine
-This allows you to add a chine definition to the hull generator. 
+This allows you to add a chine definition to the hull generator. If you add a single chine the default name is Chine_1. Clicking GenHull again will regenerate the hull with the new chine. 
 ![](images/ui/default_chine.png)
 
-If you add a single chine the default name is Chine_1. Clicking GenHull again will regenerate the hull with the new chine. 
+By default a chine is symmetrical. Two chine curves are generated on the left and right side of the hull. By default the "chine cutter" curve is hidden. By searching in the outliner window you can find the chine curve and chine cutter used for boolean operations on the hull. They are hidden after generation by default. 
+
+
 
 ![](images/ui/second_chine.png)
 Same model with 2nd chine added - the chine is rotated 70 degrees and the position is shifted up (Z) 0.7m.
+
+![](images/ui/second_chine_h.png)
 
 By adjusting the rotation and position of chines a hull shape can be developed. 
 
