@@ -92,7 +92,9 @@ By adjusting the parameters of each chine a hull shape can be developed.
 
 ### Add Longitudinal
 A longitudinal is associated with a chine. You add a longitudinal after you have added a chine because it follows the chine curve. If you do not have any chines defined you cannot add a longitudinal. 
+
 ![](images/ui/double_longitudinal.png)
+
 A single chine can have multiple longitudinal items with different Z offset. 
 
 ### Add Bulkhead
@@ -108,17 +110,64 @@ This allows you to add a keep definition to the hull generator.
 
 ## File Operations
 
+### Refresh Files
+Refresh the list of saved files.
+### New File
+Create a new file to save the hull definition.
+
 ## Production
+
+### SeparateMat
+Separates an object by materials and renames each separated object to a useful name. Used in conjunction with ApplyAllBool which creates a useful name for each material based on the boolean cutter object which is cutting the base object. The renaming allows the resulting plates to inherit the name of the chine definition object which defined the boolean cut which makes everything more organized.
+
+### ApplyAllBool
+Iterates through all objects in scene and applies boolean modifiers in the modifier stack. A unique material with color value based on the hash value for each object name is generated and assigned to each face affected by each individual boolean modifier. Additional material slots will be created if necessary. 
+![Bool Applied auto gen colors](images/bool_applied_unique_colors.png)
+
 
 ## Utility
 
+### MeasureEdges
+This measures the perimeter of selected 2D shapes. This is useful for calculating cut length of plates. Useful for calculating what the price will be to cut your plates. 
+
+### MeasurePoints
+Used to measure distance between two points in 3D space. 
+1. Select an object
+2. Switch to edit mode
+3. Make sure you are in Vertex Selection mode
+4. Select TWO points (Vertex). 
+5. Click MeasurePoints button
+The distance in 3D space between the two selected points will be displayed. This function is useful in conjunction with the ScaleTo function when scaling imported plates which were previously exported with the ExportPlates function.
+### ScaleTo
+Used to rescale all objects to a specific size (desired scale). This is usually used in conjunction with a reference object such as a default plane (2m square) so everything can be scaled to a specific size. When you ExportPlates the size is not preserved (UV mapping limitation). This step is necessary to rescale everything back to the correct size.  
+
+1. Select an object
+2. Switch to edit mode
+3. Make sure you are in Vertex Selection mode
+4. Select TWO points (Vertex). 
+5. Click ScaleTo button
+
+The current distance between the two points will be measured and a scale factor will be calculated to determine how to scale ALL objects so the distance between the two selected points is exactly the distance specified in the ScaleTo textbox below the ScaleTo button. 
+
+Blender 2.8x uses Meters for the default unit and most laser cutter software importing DXF files use mm for default unit. After you determine the correct scale - scaling everything by 1000 works great. 
 
 
+## Scene
+### DeleteAll
+Utility function to delete all objects in scene except Lights, Camera, and Empties. I found this function useful to start from scratch with procedurally generating objects from a script without having to select all, then unselect camera, light, and empties sometimes I use to track to a focus point before doing delete.
+### GenScene
+Generates a background backdrop with curved corner for rendering. Utility function I created when deleting all objects and procedurally adding new ones objects and I wanted a backdrop quickly. 
 
 
+### InShrink
+This function is currently under development so not documented yet. 
 
+### OLShrink
+Collapses all branches in the outliner hierarchy view. When lots of objects are created procedurally it gets really messy in the outliner. I couldn't find a way to do this through code before the window is displayed because the context was not correct so I added a button to do it manually. 
 
-## Hull Generation
+### Solidify Selection
+Applies a solidify modifier with thickness -0.03 (outside) to all selected objects. This is useful for quickly adding a thickness for rendering when you have many procedurally generated objects and don't want to add the modifier to each one. 
+
 
 
 ## Output
@@ -152,44 +201,8 @@ One additional thing this function does is apply a default material to any objec
 Make sure you have DXF export blender addon enabled or this will fail. The DXF export blender addon is included in the default blender install. 
 
 
-## Import
-
-### MeasurePoints
-Used to measure distance between two points in 3D space. 
-1. Select an object
-2. Switch to edit mode
-3. Make sure you are in Vertex Selection mode
-4. Select TWO points (Vertex). 
-5. Click MeasurePoints button
-The distance in 3D space between the two selected points will be displayed. This function is useful in conjunction with the ScaleTo function when scaling imported plates which were previously exported with the ExportPlates function.
-### ScaleTo
-Used to rescale all objects to a specific size (desired scale). This is usually used in conjunction with a reference object such as a default plane (2m square) so everything can be scaled to a specific size. When you ExportPlates the size is not preserved (UV mapping limitation). This step is necessary to rescale everything back to the correct size.  
-
-1. Select an object
-2. Switch to edit mode
-3. Make sure you are in Vertex Selection mode
-4. Select TWO points (Vertex). 
-5. Click ScaleTo button
-
-The current distance between the two points will be measured and a scale factor will be calculated to determine how to scale ALL objects so the distance between the two selected points is exactly the distance specified in the ScaleTo textbox below the ScaleTo button. 
-
-Blender 2.8x uses Meters for the default unit and most laser cutter software importing DXF files use mm for default unit. After you determine the correct scale - scaling everything by 1000 works great. 
-
-## Scene
-### DeleteAll
-Utility function to delete all objects in scene except Lights, Camera, and Empties. I found this function useful to start from scratch with procedurally generating objects from a script without having to select all, then unselect camera, light, and empties sometimes I use to track to a focus point before doing delete.
-### GenScene
-Generates a background backdrop with curved corner for rendering. Utility function I created when deleting all objects and procedurally adding new ones objects and I wanted a backdrop quickly. 
 
 ## Modify
-### Solidify Selection
-Applies a solidify modifier with thickness -0.03 (outside) to all selected objects. This is useful for quickly adding a thickness for rendering when you have many procedurally generated objects and don't want to add the modifier to each one. 
-### SeparateMat
-Separates an object by materials and renames each separated object to a useful name. Used in conjunction with ApplyAllBool which creates a useful name for each material based on the boolean cutter object which is cutting the base object. The renaming allows the resulting plates to inherit the name of the chine definition object which defined the boolean cut which makes everything more organized.
-
-### ApplyAllBool
-Iterates through all objects in scene and applies boolean modifiers in the modifier stack. A unique material with color value based on the hash value for each object name is generated and assigned to each face affected by each individual boolean modifier. Additional material slots will be created if necessary. 
-![Bool Applied auto gen colors](images/bool_applied_unique_colors.png)
 
 ### BendStress
 This feature is for analyzing the amount of bend stress on various parts of a plate. The angles between each face on selected objects (supports multiple selections) is measured and a color assigned to vertex group in relation to the bend angle between the faces. Blender internally has a "Mesh Analysis" feature that can be set to "Sharp" which will show the sharpness of edges but this only works in edit mode and only with objects that have thickness. Plates with no thickness don't seem to work. Also with the blender internal "Mesh Analysis - Sharp" you need to manually adjust the angle to "tune" it to the object you are trying to analyse with the min and max angle parameter. The bendstress feature of bpyhullgen bakes the angle ratios into the vertex color of each object so you can render it later and view bend stress on multiple objects at once. It also automatically calculates the min and max angles for all faces in the object so you can get maximum contrast visualization without having to tweak it. If the resolution of the curve on the plate is high resolution the angle between each face may be less than 1 degree (0.3 degrees or something like that) and it takes time to tune manually. 
@@ -220,11 +233,6 @@ Windows are created procedurally but no cuts for the windows are created in the 
 ### AL Plates
 Procedurally creates an Aluminum looking material and assigns it to all Bulkheads, chines, keels, and support structures. When many objects are created procedurally it takes a long time to change material for all of them and this does it quickly.
 
-### InShrink
-This function is currently under development so not documented yet. 
-
-### OLShrink
-Collapses all branches in the outliner hierarchy view. When lots of objects are created procedurally it gets really messy in the outliner. I couldn't find a way to do this through code before the window is displayed because the context was not correct so I added a button to do it manually. 
 
 ## Common Errors
 If boolean modifiers are not applied sometimes results are not as expected. 
