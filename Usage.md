@@ -268,5 +268,5 @@ In this hull definition - the hull is 10 meters long but the chine curve is 12 m
 
 In this hull definition the hull length is 12 meters long and the chine curve is 12 meters long. A sharp point is on the end. 
 
-I have created round points on some of my designs - it's easier to weld from the inside and simpler to fabricate in some circumstances when there is not a sharp point. 
+I have created square ends on some of my designs - it's easier to weld from the inside and simpler to fabricate in some circumstances when there is not a sharp end. 
 
