@@ -154,9 +154,6 @@ Iterates through all objects in scene and applies boolean modifiers in the modif
 
 ![Bool Applied auto gen colors](images/bool_applied_unique_colors.png)
 
-### Flatten
-
-
 ### BendStress
 This feature is for analyzing the amount of bend stress on various parts of a plate. The angles between each face on selected objects (supports multiple selections) is measured and a color assigned to vertex group in relation to the bend angle between the faces. Blender internally has a "Mesh Analysis" feature that can be set to "Sharp" which will show the sharpness of edges but this only works in edit mode and only with objects that have thickness. Plates with no thickness don't seem to work. Also with the blender internal "Mesh Analysis - Sharp" you need to manually adjust the angle to "tune" it to the object you are trying to analyse with the min and max angle parameter. The bendstress feature of bpyhullgen bakes the angle ratios into the vertex color of each object so you can render it later and view bend stress on multiple objects at once. It also automatically calculates the min and max angles for all faces in the object so you can get maximum contrast visualization without having to tweak it. If the resolution of the curve on the plate is high resolution the angle between each face may be less than 1 degree (0.3 degrees or something like that) and it takes time to tune manually. 
 
@@ -241,20 +238,18 @@ Utility function to delete all objects in scene except Lights, Camera, and Empti
 ### GenScene
 Generates a background backdrop with curved corner for rendering. Utility function I created when deleting all objects and procedurally adding new ones objects and I wanted a backdrop quickly. 
 
-
-### InShrink
-This function is currently under development so not documented yet. 
-
-### OLShrink
-Collapses all branches in the outliner hierarchy view. When lots of objects are created procedurally it gets really messy in the outliner. I couldn't find a way to do this through code before the window is displayed because the context was not correct so I added a button to do it manually. 
-
 ### Solidify Selection
 Applies a solidify modifier with thickness -0.03 (outside) to all selected objects. This is useful for quickly adding a thickness for rendering when you have many procedurally generated objects and don't want to add the modifier to each one. 
 
 
 
 
-## Modify
+
+### InShrink
+This function is currently under development so not documented yet. 
+
+### OLShrink
+Collapses all branches in the outliner hierarchy view. When lots of objects are created procedurally it gets really messy in the outliner. I couldn't find a way to do this through code before the window is displayed because the context was not correct so I added a button to do it manually. 
 
 
 ## Common Errors
