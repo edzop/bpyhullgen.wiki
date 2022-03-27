@@ -35,6 +35,7 @@ This section is for generating a hull design.
 By clicking the GenHull button a default rectangle should be displayed as per the length and width defined. By default no chines exist so it is a square hull. 
 
 Some basic definitions:
+
 ![](images/ui/basic_hull.png)
 
 ### Hull Length
