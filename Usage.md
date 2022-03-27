@@ -117,12 +117,95 @@ Create a new file to save the hull definition.
 
 ## Production
 
+## Output
+
+### exportCSV
+ExportCSV exports the file hull_export.csv into the current working directory. The following fields are exported for each mesh object in the scene:
+- name
+- posX
+- posY
+- posZ
+- volume
+- face_count
+- surface_area
+- sizeX
+- sizeY
+- sizeZ
+
+![Example CSV export](images/csv_export.png)
+The output format is comma separated values. 
+
+### ExportPlates ImportPlates
+
+These functions were removed. Previous versions used a process to export surfaces to .svg file using baked UV map process. Scaling errors were introduced and this was not the correct way.  and now this has been replaced and simplified with flatten feature.
+
+### ExportDXF
+This function exports all currently selected objects to DXF format. I created a button to do this so I could consistently get the same results without having to tweak the options for DXF export. 
+
+One additional thing this function does is apply a default material to any objects that have no material assigned. I found that the DXF exporter would fail if an object has no material assigned so this goes through each object and makes sure at least a default material is assigned if no material exists in the objects material slots which is the default configuration. 
+
+Make sure you have DXF export blender addon enabled or this will fail. The DXF export blender addon is included in the default blender install. 
+
 ### SeparateMat
 Separates an object by materials and renames each separated object to a useful name. Used in conjunction with ApplyAllBool which creates a useful name for each material based on the boolean cutter object which is cutting the base object. The renaming allows the resulting plates to inherit the name of the chine definition object which defined the boolean cut which makes everything more organized.
 
 ### ApplyAllBool
 Iterates through all objects in scene and applies boolean modifiers in the modifier stack. A unique material with color value based on the hash value for each object name is generated and assigned to each face affected by each individual boolean modifier. Additional material slots will be created if necessary. 
+
 ![Bool Applied auto gen colors](images/bool_applied_unique_colors.png)
+
+### Flatten
+
+
+### BendStress
+This feature is for analyzing the amount of bend stress on various parts of a plate. The angles between each face on selected objects (supports multiple selections) is measured and a color assigned to vertex group in relation to the bend angle between the faces. Blender internally has a "Mesh Analysis" feature that can be set to "Sharp" which will show the sharpness of edges but this only works in edit mode and only with objects that have thickness. Plates with no thickness don't seem to work. Also with the blender internal "Mesh Analysis - Sharp" you need to manually adjust the angle to "tune" it to the object you are trying to analyse with the min and max angle parameter. The bendstress feature of bpyhullgen bakes the angle ratios into the vertex color of each object so you can render it later and view bend stress on multiple objects at once. It also automatically calculates the min and max angles for all faces in the object so you can get maximum contrast visualization without having to tweak it. If the resolution of the curve on the plate is high resolution the angle between each face may be less than 1 degree (0.3 degrees or something like that) and it takes time to tune manually. 
+
+This function would be more useful if it displayed hard value calibrated bend values such as bend amount per Centimeter or bend amount per Meter. This enhancement could easily be added to what is here here now already as a foundation. Getting the code to procedurally measure face angles and assign bend angle derived vertex colors to a renderable material was the first step. 
+
+![](images/2020_tenth/2021_01_16_133807_016.jpg)
+When building smaller aluminum scale models I had to really push hard on the ends and I ended up building a jig to hold the bends in place prior to welding. I couldn't bend it by hand, it needed to be tortured. I remember thinking to myself next time I will find a way to analyze the bend amount so I know what I'm up against and where the critical bends are. That's how this function started. 
+
+You can see in this example BendStress plate analysis the tips of the side plates are the most bend in the whole design. 
+![PreLaserClean Options](images/bend_stress_output.png)
+
+### FlattenFaces
+When defining structural members they need to be solid objects to correctly create the cutouts in other structural members. When fabricating you need to flatten each object so it's a 2D representation. Plates are cleaned up by deleting faces that are not aligned to a specific normal. For example keel plates are cleaned by deleting all faces that are not facing to the left side. Bulkheads are cleaned by 
+deleting all faces not facing forward.
+
+![](images/ui/face_flatten_options.png)
+
+The following options are available to clean specific directions, Front, Left, Up, Down.
+
+The Auto option follows the following logic based on object name:
+- Keel.* = Left
+- Bulkhead. = Front
+- cutterchine. = up
+
+Here is an example profile view of the side of a hull and 3 bulkheads. 
+
+![](images/ui/face_flatten_pre.png)
+
+The bulkheads need to be flattened to create a 2D shape that will be given to machine shop for laser cutting. 
+
+![](images/ui/face_flatten.png)
+
+- Bulkhead 1 has not been flattened yet. The Back face should be preserved when flattening this object. 
+- Bulkhead 2 has been flattened by preserving the back face. This is incorrect and will cause the model to not fit together correctly during production. 
+- Bulkhead 3 has been flattened by preserving the forward face - this is correct and the pieces will fit together correctly during assembly. 
+
+![](images/ui/face_flatten_correct.png)
+
+The above picture shows the correct flattening of objects. Back, Front, Front. Bulkheads aft of the chine curve center should be back, and bulkheads forward of the chine curve center should be forward. In most cases the chine curve center is position 0. In the future the auto should be updated to handle this for now the auto does not work in all cases so manually selecting forward and aft bulkheads works best for now. 
+
+This function only operates on selected objects. Select the objects you wish to flatten and select FlattenFaces. You should first apply all booleans before trying this function. 
+
+
+### Cut Windows
+Windows are created procedurally but no cuts for the windows are created in the hull until you call this function. This allows you to preserve the hull shape as a watertight mesh for other modeling purposes. This function calculates which hull plates intersect which windows and only adds boolean difference modifiers to cut the window hole to the hull places that actually intersect the window mesh object. 
+
+### AL Plates
+Procedurally creates an Aluminum looking material and assigns it to all Bulkheads, chines, keels, and support structures. When many objects are created procedurally it takes a long time to change material for all of them and this does it quickly.
+
 
 
 ## Utility
@@ -170,68 +253,8 @@ Applies a solidify modifier with thickness -0.03 (outside) to all selected objec
 
 
 
-## Output
-
-### exportCSV
-ExportCSV exports the file hull_export.csv into the current working directory. The following fields are exported for each mesh object in the scene:
-- name
-- posX
-- posY
-- posZ
-- volume
-- face_count
-- surface_area
-- sizeX
-- sizeY
-- sizeZ
-
-![Example CSV export](images/csv_export.png)
-The output format is comma separated values. 
-
-### ExportPlates ImportPlates
-
-These functions were removed. Previous versions used a process to export surfaces to .svg file using baked UV map process. Scaling errors were introduced and this was not the correct way.  and now this has been replaced and simplified with flatten feature.
-
-
-### ExportDXF
-This function exports all currently selected objects to DXF format. I created a button to do this so I could consistently get the same results without having to tweak the options for DXF export. 
-
-One additional thing this function does is apply a default material to any objects that have no material assigned. I found that the DXF exporter would fail if an object has no material assigned so this goes through each object and makes sure at least a default material is assigned if no material exists in the objects material slots which is the default configuration. 
-
-Make sure you have DXF export blender addon enabled or this will fail. The DXF export blender addon is included in the default blender install. 
-
-
 
 ## Modify
-
-### BendStress
-This feature is for analyzing the amount of bend stress on various parts of a plate. The angles between each face on selected objects (supports multiple selections) is measured and a color assigned to vertex group in relation to the bend angle between the faces. Blender internally has a "Mesh Analysis" feature that can be set to "Sharp" which will show the sharpness of edges but this only works in edit mode and only with objects that have thickness. Plates with no thickness don't seem to work. Also with the blender internal "Mesh Analysis - Sharp" you need to manually adjust the angle to "tune" it to the object you are trying to analyse with the min and max angle parameter. The bendstress feature of bpyhullgen bakes the angle ratios into the vertex color of each object so you can render it later and view bend stress on multiple objects at once. It also automatically calculates the min and max angles for all faces in the object so you can get maximum contrast visualization without having to tweak it. If the resolution of the curve on the plate is high resolution the angle between each face may be less than 1 degree (0.3 degrees or something like that) and it takes time to tune manually. 
-
-This function would be more useful if it displayed hard value calibrated bend values such as bend amount per Centimeter or bend amount per Meter. This enhancement could easily be added to what is here here now already as a foundation. Getting the code to procedurally measure face angles and assign bend angle derived vertex colors to a renderable material was the first step. 
-
-![](images/2020_tenth/2021_01_16_133807_016.jpg)
-When building smaller aluminum scale models I had to really push hard on the ends and I ended up building a jig to hold the bends in place prior to welding. I couldn't bend it by hand, it needed to be tortured. I remember thinking to myself next time I will find a way to analyze the bend amount so I know what I'm up against and where the critical bends are. That's how this function started. 
-
-You can see in this example BendStress plate analysis the tips of the side plates are the most bend in the whole design. 
-![PreLaserClean Options](images/bend_stress_output.png)
-
-### PreLaserClean
-When defining structural members they need to be solid objects to correctly create the cutouts in other structural members. When fabricating you need to flatten each object so it's a 2D representation. Plates are cleaned up by deleting faces that are not aligned to a specific normal. For example keel plates are cleaned by deleting all faces that are not facing to the left side. Bulkheads are cleaned by deleting all faces not facing forward.
-![PreLaserClean Options](images/prelaserclean_options.png)
-The following options are available to clean specific directions, Front, Left, Up, Down.
-
-The Auto option follows the following logic based on object name:
-- Keel.* = Left
-- Bulkhead. = Front
-- cutterchine. = up
-
-This function only operates on currently selected objects. 
-
-### Cut Windows
-Windows are created procedurally but no cuts for the windows are created in the hull until you call this function. This allows you to preserve the hull shape as a watertight mesh for other modeling purposes. This function calculates which hull plates intersect which windows and only adds boolean difference modifiers to cut the window hole to the hull places that actually intersect the window mesh object. 
-
-### AL Plates
-Procedurally creates an Aluminum looking material and assigns it to all Bulkheads, chines, keels, and support structures. When many objects are created procedurally it takes a long time to change material for all of them and this does it quickly.
 
 
 ## Common Errors
