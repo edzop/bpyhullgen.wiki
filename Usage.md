@@ -256,3 +256,17 @@ Collapses all branches in the outliner hierarchy view. When lots of objects are 
 If boolean modifiers are not applied sometimes results are not as expected. 
 
 Suggest run the ApplyAllBool operator 
+
+## FAQ
+
+### Why are the ends of the hull square?
+![](images/faq/square_end.png)
+
+In this hull definition - the hull is 10 meters long but the chine curve is 12 meters long. This creates a square end on the hull. 
+
+![](images/faq/round_end.png)
+
+In this hull definition the hull length is 12 meters long and the chine curve is 12 meters long. A sharp point is on the end. 
+
+I have created round points on some of my designs - it's easier to weld from the inside and simpler to fabricate in some circumstances when there is not a sharp point. 
+
