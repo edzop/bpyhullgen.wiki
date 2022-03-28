@@ -73,13 +73,23 @@ This is the thickness of the material in MM. Bulkeads, keels, cutouts will all b
 
 3mm material
 
+![](images/2020_05/2020_05_26_000405_42.jpg)
+
+
 ![](images/ui/thickness_6.png)
 
 6mm material
 
+![](images/2021_silver_bullet_48/2021_04_07_125446_0351.jpg)
+
 ![](images/ui/thickness_18.png)
 
 18mm material
+
+![](images/2020_3d_print/2020_07_05_154759_77.jpg)
+
+
+
 ### Overcut 
 This is the amount of overcut for slots. If there is no overcut it is very difficult to assemble pieces after they are machined. The overcut is a ratio of material thickness to cut size. In the below image you see a profile view of a bulkhead with two keels. The one keel on the left has an overcut of 2.0 which means the cutout for the keel is 2.0 x (twice) the size of the keel. The keel thickness is 6mm (count 6 cubes) and the cutout has 3 on each side (3+3=6). So the overcut ratio is 2.0 x 6 or 12mm slot. To the right of the red line in the image the overcut is 1.1 or 1.1x 6mm = 6.6mm. The default overcut size is 1.1 which means 1.1 x material thickness for slots. 
 
@@ -177,9 +187,13 @@ This allows you to add a keel definition to the hull generator.
 ## File Operations
 
 ### Refresh Files
-Refresh the list of saved files.
+Refresh the list of saved files. The default path is `/hull_models` and is relative to the script installation directory. The script does not auto refresh file list. You should click refresh files if no files are shown. A future version may auto refresh on startup. 
 ### New File
 Create a new file to save the hull definition.
+### Save
+Saves the hull definition as an XML configuration file.
+### Load
+Saves the hull definition as an XML configuration file.
 
 ## Production
 
@@ -238,7 +252,7 @@ deleting all faces not facing forward.
 
 ![](images/ui/face_flatten_options.png)
 
-The following options are available to clean specific directions, Front, Left, Up, Down.
+The following options are available to clean specific directions, Front, Back, Left, Right, Up, Down 
 
 The Auto option follows the following logic based on object name:
 - Keel.* = Left
@@ -249,7 +263,7 @@ Here is an example profile view of the side of a hull and 3 bulkheads.
 
 ![](images/ui/face_flatten_pre.png)
 
-The bulkheads need to be flattened to create a 2D shape that will be given to machine shop for laser cutting. 
+The bulkheads need to be flattened to create a 2D shape to accurately represent a cutting path for a cutting machine to cut 2D materials that are delivered in sheet surfaces. 
 
 ![](images/ui/face_flatten.png)
 
