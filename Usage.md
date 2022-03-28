@@ -60,6 +60,7 @@ Multi chine hull resolution 16
 Multi chine hull resolution 32
 
 ![](images/ui/resolution_64.png)
+
 Slow - probably more than you need...
 
 
@@ -74,9 +75,22 @@ This is the amount of overcut for slots. If there is no overcut it is very diffi
 ![](images/ui/overcut.png)
 
 ### Slotgap
-This is the amount of clearance on top of a slot in MM. For laser or water jet cutting this isn't so critical because the inside corners are cut more square. For CNC milling which often creates rounded inside corners because of milling bit circumference this figure needs to be tweaked depending on your cutting machine. 
 
 ![](images/ui/slotgap.png)
+
+This is the amount of clearance on top of a slot in MM. For laser or water jet cutting this isn't so critical because the inside corners are cut more square. For CNC milling which often creates rounded inside corners because of milling bit circumference this figure needs to be tweaked depending on your cutting machine. 
+
+
+![](images/ui/slotgap_5.png)
+
+Slotgap 5mm - if middle keel is CNC cut with round edges on inside corners the model won't assemble correctly because the pieces overlap.
+
+![](images/ui/slotgap_10.png)
+
+Slotgap 10mm - notice the middle keel round inside corners from CNC machine cut. Right keel is laser cut and has square edges on inside corners. 
+
+![](images/ui/slotgap_15.png)
+Slotgap 15mm exaggerated distance to highlight slotgap function. 
 
 ### Make Bulkheads
 Toggle to enable or disable generation of bulkhead items. On a complex model this can be disabled while focusing on tweaking other parts of the model to optimize generation speed. 
