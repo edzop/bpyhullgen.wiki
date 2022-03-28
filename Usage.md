@@ -90,6 +90,7 @@ Slotgap 5mm - if middle keel is CNC cut with round edges on inside corners the m
 Slotgap 10mm - notice the middle keel round inside corners from CNC machine cut. Right keel is laser cut and has square edges on inside corners. 
 
 ![](images/ui/slotgap_15.png)
+
 Slotgap 15mm exaggerated distance to highlight slotgap function. 
 
 ### Make Bulkheads
@@ -120,7 +121,29 @@ Same model with 2nd chine added - the chine is rotated 70 degrees and the positi
 
 By adjusting the rotation and position of chines a hull shape can be developed. 
 
-By adjusting the parameters of each chine a hull shape can be developed. 
+By adjusting the parameters of each chine a hull shape can be developed.
+
+
+A0 A1 values affect the curve endpoint inverse weight. Higher values cause the curve endpoint to resist movement towards center line.  
+
+![](images/ui/curve_a0_0a_a.png)
+
+A0 = 0, A1 = 0
+
+![](images/ui/curve_a0_0a_b.png)
+
+A0 = 1, A1 = 0
+
+![](images/ui/curve_a0_0a_c.png)
+
+A0 = 0.5, A1=0
+
+![](images/ui/curve_a0_0a_d.png)
+
+A0=0.2, A1=0.4
+
+
+
 
 ### Add Longitudinal
 A longitudinal is associated with a chine. You add a longitudinal after you have added a chine because it follows the chine curve. If you do not have any chines defined you cannot add a longitudinal. 
@@ -165,6 +188,7 @@ ExportCSV exports the file hull_export.csv into the current working directory. T
 - sizeZ
 
 ![Example CSV export](images/csv_export.png)
+
 The output format is comma separated values. 
 
 ### ExportPlates ImportPlates
