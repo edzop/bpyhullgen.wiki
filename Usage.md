@@ -47,6 +47,24 @@ This is the width of the hull in meters.
 ### Resolution
 Number of subdivisions for curve generation. For draft development keep this to a smaller number to keep things responsive and fast. For final output you can increase resolution as needed. 
 
+![](images/ui/resolution_5.png)
+
+Multi chine hull resolution 5. Fast and responsive workflow. 
+
+![](images/ui/resolution_16.png)
+
+Multi chine hull resolution 16
+
+![](images/ui/resolution_32.png)
+
+Multi chine hull resolution 32
+
+![](images/ui/resolution_64.png)
+Slow - probably more than you need...
+
+
+
+
 ### Thickness
 This is the thickness of the material in MM. Bulkeads, keels, cutouts will all be this thickness.
 
