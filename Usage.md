@@ -69,6 +69,17 @@ Resolution 64 Slow - probably more than you need...
 ### Thickness
 This is the thickness of the material in MM. Bulkeads, keels, cutouts will all be this thickness.
 
+![](images/ui/thickness_3.png)
+
+3mm material
+
+![](images/ui/thickness_6.png)
+
+6mm material
+
+![](images/ui/thickness_18.png)
+
+18mm material
 ### Overcut 
 This is the amount of overcut for slots. If there is no overcut it is very difficult to assemble pieces after they are machined. The overcut is a ratio of material thickness to cut size. In the below image you see a profile view of a bulkhead with two keels. The one keel on the left has an overcut of 2.0 which means the cutout for the keel is 2.0 x (twice) the size of the keel. The keel thickness is 6mm (count 6 cubes) and the cutout has 3 on each side (3+3=6). So the overcut ratio is 2.0 x 6 or 12mm slot. To the right of the red line in the image the overcut is 1.1 or 1.1x 6mm = 6.6mm. The default overcut size is 1.1 which means 1.1 x material thickness for slots. 
 
