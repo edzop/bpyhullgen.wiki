@@ -61,7 +61,7 @@ Multi chine hull resolution 32
 
 ![](images/ui/resolution_64.png)
 
-Slow - probably more than you need...
+Resolution 64 Slow - probably more than you need...
 
 
 
