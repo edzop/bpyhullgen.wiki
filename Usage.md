@@ -291,8 +291,13 @@ Blender 2.8x uses Meters for the default unit and most laser cutter software imp
 ## Scene
 ### DeleteAll
 Utility function to delete all objects in scene except Lights, Camera, and Empties. I found this function useful to start from scratch with procedurally generating objects from a script without having to select all, then unselect camera, light, and empties sometimes I use to track to a focus point before doing delete.
+
+![](images/ui/delete_all.png)
+
 ### GenScene
-Generates a background backdrop with curved corner for rendering. Utility function I created when deleting all objects and procedurally adding new ones objects and I wanted a backdrop quickly. 
+Generates a 40m x 80m x 40m background backdrop with curved corner for rendering. Utility function I created when deleting all objects and procedurally adding new ones sometimes I want a backdrop quickly. 
+
+![](images/ui/genscene.png)
 
 ### Solidify Selection
 Applies a solidify modifier with thickness -0.03 (outside) to all selected objects. This is useful for quickly adding a thickness for rendering when you have many procedurally generated objects and don't want to add the modifier to each one. 
