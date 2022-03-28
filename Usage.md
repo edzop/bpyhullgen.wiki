@@ -158,7 +158,7 @@ This allows you to add bulkhead definition to the hull generator.
 In the example picture there are 3 bulkheads defined. 
 
 ### Add Keel
-This allows you to add a keep definition to the hull generator. 
+This allows you to add a keel definition to the hull generator. 
 ![](images/ui/keels_2.png)
 
 ![](images/ui/keels_1.png)
