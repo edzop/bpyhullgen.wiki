@@ -201,16 +201,14 @@ Saves the hull definition as an XML configuration file.
 
 ### exportCSV
 ExportCSV exports the file hull_export.csv into the current working directory. The following fields are exported for each mesh object in the scene:
-- name
-- posX
-- posY
-- posZ
-- volume
-- face_count
-- surface_area
-- sizeX
-- sizeY
-- sizeZ
+
+| Field | | |
+| ----- | ---- |--- | 
+| name | | |
+| posX | surface_area| sizeX | 
+| posY | face_count | sizeY | 
+| posZ | volume | sizeZ |
+
 
 ![Example CSV export](images/csv_export.png)
 
