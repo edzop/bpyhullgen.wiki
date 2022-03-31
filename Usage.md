@@ -196,56 +196,48 @@ Saves the hull definition as an XML configuration file.
 Saves the hull definition as an XML configuration file.
 
 ## Production
-
-## Output
-
-### exportCSV
-ExportCSV exports the file hull_export.csv into the current working directory. The following fields are exported for each mesh object in the scene:
-
-| Field | | |
-| ----- | ---- |--- | 
-| name | | |
-| posX | surface_area| sizeX | 
-| posY | face_count | sizeY | 
-| posZ | volume | sizeZ |
+The production section of the UI has functions that are related to the manufacturing a design into a real physical object.
+![](images/ui/section_production.png)
 
 
-![Example CSV export](images/csv_export.png)
-
-The output format is comma separated values. 
-
-### ExportPlates ImportPlates
-
-These functions were removed. Previous versions used a process to export surfaces to .svg file using baked UV map process. Scaling errors were introduced and this was not the correct way.  and now this has been replaced and simplified with flatten feature.
-
-### ExportDXF
-This function exports all currently selected objects to DXF format. I created a button to do this so I could consistently get the same results without having to tweak the options for DXF export. 
-
-One additional thing this function does is apply a default material to any objects that have no material assigned. I found that the DXF exporter would fail if an object has no material assigned so this goes through each object and makes sure at least a default material is assigned if no material exists in the objects material slots which is the default configuration. 
-
-Make sure you have DXF export blender addon enabled or this will fail. The DXF export blender addon is included in the default blender install. 
+### ApplyAllBool
+Iterates through all objects in scene and applies boolean modifiers in the modifier stack. A unique material with color value based on the hash value for each object name is generated and assigned to each face affected by each individual boolean modifier. Additional material slots will be created if necessary. 
+![](images/ui/all_bools_applied.png)
+For complex models this step can take a bit of time.
 
 ### SeparateMat
 Separates an object by materials and renames each separated object to a useful name. Used in conjunction with ApplyAllBool which creates a useful name for each material based on the boolean cutter object which is cutting the base object. The renaming allows the resulting plates to inherit the name of the chine definition object which defined the boolean cut which makes everything more organized.
 
-### ApplyAllBool
-Iterates through all objects in scene and applies boolean modifiers in the modifier stack. A unique material with color value based on the hash value for each object name is generated and assigned to each face affected by each individual boolean modifier. Additional material slots will be created if necessary. 
+![](images/ui/separate_by_material.png)
 
-![Bool Applied auto gen colors](images/bool_applied_unique_colors.png)
+### Unfold
+This function unfolds a curved mesh along edges so it's flat. This is needed for accurate CNC or laser material cutting. Most machine control programs prefer .DXF or other flat 2D design file. 
 
-### BendStress
-This feature is for analyzing the amount of bend stress on various parts of a plate. The angles between each face on selected objects (supports multiple selections) is measured and a color assigned to vertex group in relation to the bend angle between the faces. Blender internally has a "Mesh Analysis" feature that can be set to "Sharp" which will show the sharpness of edges but this only works in edit mode and only with objects that have thickness. Plates with no thickness don't seem to work. Also with the blender internal "Mesh Analysis - Sharp" you need to manually adjust the angle to "tune" it to the object you are trying to analyse with the min and max angle parameter. The bendstress feature of bpyhullgen bakes the angle ratios into the vertex color of each object so you can render it later and view bend stress on multiple objects at once. It also automatically calculates the min and max angles for all faces in the object so you can get maximum contrast visualization without having to tweak it. If the resolution of the curve on the plate is high resolution the angle between each face may be less than 1 degree (0.3 degrees or something like that) and it takes time to tune manually. 
+![](images/ui/flatten_plate_1.png)
 
-This function would be more useful if it displayed hard value calibrated bend values such as bend amount per Centimeter or bend amount per Meter. This enhancement could easily be added to what is here here now already as a foundation. Getting the code to procedurally measure face angles and assign bend angle derived vertex colors to a renderable material was the first step. 
+In the above example - the two white surfaces are generated from the green and purple boat chines. First select the objects to be flattened then click flatten. The generated objects are 2D with no depth so if you are in side view you may not see anything until you switch to wireframe or top view.
 
-![](images/2020_tenth/2021_01_16_133807_016.jpg)
-When building smaller aluminum scale models I had to really push hard on the ends and I ended up building a jig to hold the bends in place prior to welding. I couldn't bend it by hand, it needed to be tortured. I remember thinking to myself next time I will find a way to analyze the bend amount so I know what I'm up against and where the critical bends are. That's how this function started. 
+ bpyhullgen is designed to ensure all chines and faces are developable surfaces so they will all flatten easily. 
 
-You can see in this example BendStress plate analysis the tips of the side plates are the most bend in the whole design. 
-![PreLaserClean Options](images/bend_stress_output.png)
+![](images/ui/flatten_ico_fail.png)
+This icosphere is not able to be flattened becuase cuts are required to unfold it correctly. bpyhullgen does not currently attempt to perform any cuts. 
 
-### FlattenFaces
-When defining structural members they need to be solid objects to correctly create the cutouts in other structural members. When fabricating you need to flatten each object so it's a 2D representation. Plates are cleaned up by deleting faces that are not aligned to a specific normal. For example keel plates are cleaned by deleting all faces that are not facing to the left side. Bulkheads are cleaned by 
+![](images/ui/flatten_plate_2.png)
+
+Flatten is designed to unfold shapes that do not require cutting. 
+
+### Hollow
+Hollows out a mesh by deleting any edges that are not perimeter. 
+
+![](images/ui/hollow_before_after.png)
+
+The left side of the green line has extra geometry that is not needed and will cause problems if you send these to a laser cutter because there are interior construction type lines that were used for the development of the surface but are not needed for production. 
+
+The right side of the green line is in the above picture is an exact copy of the shapes on the left side but the hollow operator has been applied and all the interior construction geometry has been removed. This is clean and ready to send for laser or CNC cutting.  
+
+
+### LaserClean
+When defining structural members they need to be solid objects to correctly create the cutouts in other structural members. When fabricating you need to flatten each object so it's a 2D representation. Plates are cleaned up by deleting faces that are not aligned to a specific normal direction. For example keel plates are cleaned by deleting all faces that are not facing to the left side. Forward Bulkheads are cleaned by 
 deleting all faces not facing forward.
 
 ![](images/ui/face_flatten_options.png)
@@ -271,20 +263,48 @@ The bulkheads need to be flattened to create a 2D shape to accurately represent 
 
 ![](images/ui/face_flatten_correct.png)
 
-The above picture shows the correct flattening of objects. Back, Front, Front. Bulkheads aft of the chine curve center should be back, and bulkheads forward of the chine curve center should be forward. In most cases the chine curve center is position 0. In the future the auto should be updated to handle this for now the auto does not work in all cases so manually selecting forward and aft bulkheads works best for now. 
+The above picture shows the correct flattening of objects. Back, Front, Front. Bulkheads aft of the chine curve center should be filter back faces, and bulkheads forward of the chine curve center should be forward. In most cases the chine curve center is position 0. In the future the auto should be updated to handle this for now the auto does not work in all cases so manually selecting forward and aft bulkheads works best for now. 
 
 This function only operates on selected objects. Select the objects you wish to flatten and select FlattenFaces. You should first apply all booleans before trying this function. 
 
 
-### Cut Windows
-Windows are created procedurally but no cuts for the windows are created in the hull until you call this function. This allows you to preserve the hull shape as a watertight mesh for other modeling purposes. This function calculates which hull plates intersect which windows and only adds boolean difference modifiers to cut the window hole to the hull places that actually intersect the window mesh object. 
 
-### AL Plates
-Procedurally creates an Aluminum looking material and assigns it to all Bulkheads, chines, keels, and support structures. When many objects are created procedurally it takes a long time to change material for all of them and this does it quickly.
+### exportCSV
+ExportCSV exports the file hull_export.csv into the current working directory. The following fields are exported for each mesh object in the scene:
+
+| Field | | |
+| ----- | ---- |--- | 
+| name | | |
+| posX | surface_area| sizeX | 
+| posY | face_count | sizeY | 
+| posZ | volume | sizeZ |
+
+
+![Example CSV export](images/csv_export.png)
+
+The output format is comma separated values. 
+
+~~### ExportPlates ImportPlates~~
+
+~~These functions were removed. Previous versions used a process to export surfaces to .svg file using baked UV map process. Scaling errors were introduced and this was not the correct way.  Now this has been replaced and simplified with flatten feature.~~
+
+### ExportDXF
+This function exports all currently selected objects to DXF format. I created a button to do this so I could consistently get the same results without having to tweak the options for DXF export. 
+
+One additional thing this function does is apply a default material to any objects that have no material assigned. I found that the DXF exporter would fail if an object has no material assigned so this goes through each object and makes sure at least a default material is assigned if no material exists in the objects material slots which is the default configuration. 
+
+Make sure you have DXF export blender addon enabled or this will fail. The DXF export blender addon is included in the default blender install. 
+
+
+
+
+
 
 
 
 ## Utility
+The utility section of the UI contains tools that can be used for rendering or analysis. 
+![](images/ui/section_utility.png)
 
 ### MeasureEdges
 This measures the perimeter of selected 2D shapes. This is useful for calculating cut length of plates. Useful for calculating what the price will be to cut your plates. 
@@ -297,6 +317,7 @@ Used to measure distance between two points in 3D space.
 4. Select TWO points (Vertex). 
 5. Click MeasurePoints button
 The distance in 3D space between the two selected points will be displayed. This function is useful in conjunction with the ScaleTo function when scaling imported plates which were previously exported with the ExportPlates function.
+
 ### ScaleTo
 Used to rescale all objects to a specific size (desired scale). This is usually used in conjunction with a reference object such as a default plane (2m square) so everything can be scaled to a specific size. When you ExportPlates the size is not preserved (UV mapping limitation). This step is necessary to rescale everything back to the correct size.  
 
@@ -323,11 +344,23 @@ Generates a 40m x 80m x 40m background backdrop with curved corner for rendering
 ![](images/ui/genscene.png)
 
 ### Solidify Selection
-Applies a solidify modifier with thickness -0.03 (outside) to all selected objects. This is useful for quickly adding a thickness for rendering when you have many procedurally generated objects and don't want to add the modifier to each one. 
+Applies a solidify modifier with specified thickness to all selected objects. This is useful for quickly adding a thickness for rendering when you have many procedurally generated objects and don't want to add the modifier to each one. 
+
+![](images/ui/solidify_thickness.png)
 
 
 
 
+### BendStress
+This feature is for analyzing the amount of bend stress on various parts of a plate. The angles between each face on selected objects (supports multiple selections) is measured and a color assigned to vertex group in relation to the bend angle between the faces. Blender internally has a "Mesh Analysis" feature that can be set to "Sharp" which will show the sharpness of edges but this only works in edit mode and only with objects that have thickness. Plates with no thickness don't seem to work. Also with the blender internal "Mesh Analysis - Sharp" you need to manually adjust the angle to "tune" it to the object you are trying to analyse with the min and max angle parameter. The bendstress feature of bpyhullgen bakes the angle ratios into the vertex color of each object so you can render it later and view bend stress on multiple objects at once. It also automatically calculates the min and max angles for all faces in the object so you can get maximum contrast visualization without having to tweak it. If the resolution of the curve on the plate is high resolution the angle between each face may be less than 1 degree (0.3 degrees or something like that) and it takes time to tune manually. 
+
+This function would be more useful if it displayed hard value calibrated bend values such as bend amount per Centimeter or bend amount per Meter. This enhancement could easily be added to what is here here now already as a foundation. Getting the code to procedurally measure face angles and assign bend angle derived vertex colors to a renderable material was the first step. 
+
+![](images/2020_tenth/2021_01_16_133807_016.jpg)
+When building smaller aluminum scale models I had to really push hard on the ends and I ended up building a jig to hold the bends in place prior to welding. I couldn't bend it by hand, it needed to be tortured. I remember thinking to myself next time I will find a way to analyze the bend amount so I know what I'm up against and where the critical bends are. That's how this function started. 
+
+You can see in this example BendStress plate analysis the tips of the side plates are the most bend in the whole design. 
+![PreLaserClean Options](images/bend_stress_output.png)
 
 ### InShrink
 This function is currently under development so not documented yet. 
@@ -335,6 +368,11 @@ This function is currently under development so not documented yet.
 ### OLShrink
 Collapses all branches in the outliner hierarchy view. When lots of objects are created procedurally it gets really messy in the outliner. I couldn't find a way to do this through code before the window is displayed because the context was not correct so I added a button to do it manually. 
 
+### Cut Windows
+Windows are created procedurally but no cuts for the windows are created in the hull until you call this function. This allows you to preserve the hull shape as a watertight mesh for other modeling purposes. This function calculates which hull plates intersect which windows and only adds boolean difference modifiers to cut the window hole to the hull places that actually intersect the window mesh object. 
+
+### AL Plates
+Procedurally creates an Aluminum looking material and assigns it to all Bulkheads, chines, keels, and support structures. When many objects are created procedurally it takes a long time to change material for all of them and this does it quickly.
 
 ## Common Errors
 If boolean modifiers are not applied sometimes results are not as expected. 
