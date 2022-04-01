@@ -164,7 +164,14 @@ A0 = 0.5, A1=0
 A0=0.2, A1=0.4
 
 
+![](images/ui/chine_core_offset.png)
+Each chine has a `core_offset` parameter. The `core_offset` parameter affects the width of the bulkhead walls. In the above picture the top chine has a 0.1m core offset, upper side 0.15m, side 0.25m, bottom 0.4m. If you want the bottom of the bulkhead to have a flat floor instead of a V - you can adjust the bulkhead `floor_height` parameter to create a constant floor height instead of releative to hull curve. 
 
+![](images/ui/chine_core_offset_2.png)
+
+In the above picture the red lines are controlled by `core_offset` and purple lines controlled by `floor_height`.
+
+Floor height and `core_offset` work together to create a blended result. The `core_offset` will provide a minumum specified thickness for structural strength and floor_height will add onto this so the floor doesn't dip into a V. The final result will also depend on the chine curves that define the exterior of the hull.   
 
 ### Add Longitudinal
 A longitudinal is associated with a chine. You add a longitudinal after you have added a chine because it follows the chine curve. If you do not have any chines defined you cannot add a longitudinal. 
@@ -177,6 +184,8 @@ A single chine can have multiple longitudinal items with different Z offset.
 This allows you to add bulkhead definition to the hull generator. 
 ![](images/ui/bulkheads.png)
 In the example picture there are 3 bulkheads defined. 
+
+Bulkheads can have fixed floor height so the floor is level inside the boat even though the bottom hull is curved. In the above picture the two bulkheads on the right have different floor heights.
 
 ### Add Keel
 This allows you to add a keel definition to the hull generator. 
